@@ -1,0 +1,16 @@
+# Tasks
+
+- [ ] Project Initialization
+    - [ ] Create Next.js app
+    - [ ] Setup Tailwind CSS and UI components
+- [ ] Core Logic
+    - [ ] Define Elementor JSON Schema types
+    - [ ] Implement JSON generation function
+- [ ] UI Implementation
+    - [ ] Create Dashboard Layout
+    - [ ] Create Structure Builder (Section/Column selector)
+    - [ ] Implement Live Preview
+    - [ ] Implement Copy to Clipboard
+- [ ] Verification
+    - [ ] Test JSON output validity
+    - [ ] Verify UI responsiveness

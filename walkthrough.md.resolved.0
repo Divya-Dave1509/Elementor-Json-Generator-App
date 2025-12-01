@@ -1,0 +1,34 @@
+# Elementor JSON Builder Walkthrough
+
+## Overview
+The Elementor JSON Builder is a web application designed to help developers quickly generate valid Elementor JSON structures for their layouts. It provides a visual interface to add sections and columns, and instantly generates the corresponding JSON code.
+
+## Features
+
+### 1. Structure Builder
+- **Add Sections**: Easily add new sections to your layout.
+- **Select Structure**: Choose from predefined column structures (100%, 50/50, 33/33/33, etc.) when adding a section.
+- **Visual Representation**: See a visual representation of your sections and columns in the builder view.
+- **Remove Sections**: Delete sections you no longer need.
+
+### 2. Live Preview
+- **Visual Preview**: Switch to the "Preview" tab to see a simplified visual representation of how your layout structure will look. *Note: This is a structural preview, not a full Elementor render.*
+
+### 3. JSON Generation
+- **Instant Code**: The "JSON" tab displays the generated Elementor-compatible JSON code in real-time.
+- **Copy to Clipboard**: One-click button to copy the entire JSON code to your clipboard, ready to be pasted into Elementor.
+
+## How to Use
+
+1.  **Start Building**: Click "Add Section" in the Builder tab.
+2.  **Choose Structure**: Select your desired column layout (e.g., 50/50).
+3.  **Add More**: Continue adding sections as needed.
+4.  **Preview**: Click the "Preview" tab to verify the layout structure.
+5.  **Get Code**: Click the "JSON" tab and hit "Copy Code".
+6.  **Paste**: Paste the code into Elementor's "Paste from other site" or import feature.
+
+## Technical Details
+- **Framework**: Next.js 14+ (App Router)
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Type Safety**: Fully typed with TypeScript

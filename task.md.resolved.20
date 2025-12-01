@@ -1,0 +1,16 @@
+# Tasks
+
+- [x] Project Initialization
+- [x] Core Logic
+- [x] UI Implementation
+- [x] Widget Support
+- [x] Verification
+- [x] Debugging
+- [x] Download Feature
+- [x] Dynamic Version Support
+- [ ] Site Settings Feature
+    - [ ] Create CSS Parser utility
+    - [ ] Create Site Settings types
+    - [ ] Build Settings UI with logo upload
+    - [ ] Implement Elementor global settings generator
+    - [ ] Add download functionality

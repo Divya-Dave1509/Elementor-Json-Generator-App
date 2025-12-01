@@ -1,0 +1,139 @@
+# Site Settings Feature - Implementation Plan
+
+## Goal
+Create a comprehensive Site Settings feature that parses CSS files to extract design tokens (colors, fonts, spacing, logos, etc.) and generates a dynamic settings UI with live preview across different screen sizes.
+
+## User Review Required
+
+> [!WARNING]
+> **Scope Clarification Needed**: This is a significant feature that will require:
+> 1. CSS parsing library or custom parser
+> 2. New tab/page for Site Settings
+> 3. Complex state management for extracted values
+> 4. Responsive preview iframe implementation
+> 5. Integration with Elementor's site settings JSON structure
+>
+> **Questions:**
+> - Should this be a separate tab in the existing app or a new page?
+> - Do you have a sample CSS file I can use as reference?
+> - Should the extracted settings be exportable as Elementor site settings JSON?
+> - What CSS properties are most important to extract? (colors, fonts, spacing, etc.)
+
+## Proposed Changes
+
+### Phase 1: CSS Parser & Extraction
+
+#### [NEW] `src/utils/cssParser.ts`
+- Create CSS parser to extract:
+  - CSS custom properties (--primary-color, --font-family, etc.)
+  - Font imports (@font-face, @import)
+  - Logo/image URLs (background-image, url())
+  - Color values (hex, rgb, hsl)
+  - Spacing values (margins, padding, gap)
+  - Container widths and breakpoints
+- Return structured data object with categorized values
+
+#### [NEW] `src/types/siteSettings.ts`
+- Define interfaces for:
+  - `SiteSettings` (colors, typography, spacing, logos, etc.)
+  - `CSSExtractedData`
+  - `ResponsiveBreakpoint`
+
+### Phase 2: Settings UI
+
+#### [NEW] `src/components/SiteSettings/CSSUploader.tsx`
+- Textarea for pasting CSS content
+- File upload option
+- Parse button with loading state
+- Error handling for invalid CSS
+
+#### [NEW] `src/components/SiteSettings/SettingsPanel.tsx`
+- Dynamic form generation based on extracted CSS
+- Categorized sections:
+  - Colors (with color pickers)
+  - Typography (font family, sizes, weights)
+  - Spacing (margins, padding, gaps)
+  - Logos & Images (URL inputs with preview)
+  - Container Settings (widths, breakpoints)
+- Real-time value editing
+
+#### [NEW] `src/components/SiteSettings/LivePreview.tsx`
+- Iframe-based preview panel
+- Device size toggles (mobile: 375px, tablet: 768px, desktop: 1440px)
+- Apply extracted CSS to preview content
+- Sample content to demonstrate settings
+
+### Phase 3: Integration
+
+#### [MODIFY] [src/app/page.tsx](file:///C:/Users/Divya-Dave/.gemini/antigravity/scratch/elementor-json-builder/src/app/page.tsx)
+- Add "Site Settings" tab to main navigation
+- Integrate new components
+- State management for site settings
+
+#### [NEW] `src/utils/elementorSiteSettings.ts`
+- Convert extracted CSS to Elementor site settings format
+- Generate JSON for Elementor's global settings
+- Include theme style settings
+
+## Technical Approach
+
+### CSS Parsing Strategy
+```typescript
+// Option 1: Use postcss library (recommended)
+import postcss from 'postcss';
+
+// Option 2: Regex-based custom parser (simpler, less robust)
+const extractCustomProps = (css: string) => {
+  const regex = /--([a-zA-Z0-9-]+):\s*([^;]+);/g;
+  // ... extraction logic
+};
+```
+
+### Preview Implementation
+```typescript
+// Responsive preview with iframe
+<iframe 
+  srcDoc={generatePreviewHTML(settings)}
+  style={{ width: deviceWidth }}
+/>
+```
+
+## File Structure
+```
+src/
+├── components/
+│   └── SiteSettings/
+│       ├── CSSUploader.tsx
+│       ├── SettingsPanel.tsx
+│       ├── LivePreview.tsx
+│       └── DeviceToggle.tsx
+├── utils/
+│   ├── cssParser.ts
+│   └── elementorSiteSettings.ts
+└── types/
+    └── siteSettings.ts
+```
+
+## Verification Plan
+
+### Manual Testing
+1. Paste sample CSS with various properties
+2. Verify extraction accuracy
+3. Test live preview updates
+4. Check responsive breakpoints
+5. Validate Elementor JSON output
+
+## Estimated Complexity
+- **High** - This is a substantial feature requiring:
+  - CSS parsing logic
+  - Complex UI components
+  - State management
+  - Preview rendering
+  - Approximately 8-12 hours of development
+
+## Next Steps
+Please review and confirm:
+1. Is this the feature you envisioned?
+2. Should I proceed with implementation?
+3. Can you provide a sample CSS file for reference?
+4. Any specific CSS properties that are must-haves?

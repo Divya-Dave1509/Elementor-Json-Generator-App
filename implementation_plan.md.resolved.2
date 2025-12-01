@@ -1,0 +1,42 @@
+# Implementation Plan - Elementor JSON Builder
+
+## Goal
+Create a web application that allows Elementor developers to visually create layout structures and generate the corresponding Elementor JSON code for easy pasting.
+
+## User Review Required
+> [!IMPORTANT]
+> **Clarification on "Default Fiels"**: I am interpreting "default fiels" as "Default Widgets" (e.g., Heading, Text Editor, Image). If you meant "Default Settings" or something else, please let me know.
+
+## Proposed Changes
+
+### Tech Stack
+- **Framework**: Next.js (React)
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **State Management**: React Context or Local State
+
+### Core Components
+
+#### [MODIFY] [src/types/elementor.ts](file:///C:/Users/Divya-Dave/.gemini/antigravity/scratch/elementor-json-builder/src/types/elementor.ts)
+- Update types to include the root wrapper structure (`version`, `title`, `type`, `content`).
+
+#### [MODIFY] [src/utils/generator.ts](file:///C:/Users/Divya-Dave/.gemini/antigravity/scratch/elementor-json-builder/src/utils/generator.ts)
+- Update `generateElementorJSON` (or equivalent) to wrap the output in the standard Elementor structure.
+- Ensure `version` is set to a recent version (e.g., "3.21.0").
+- Ensure `title` and `type` are present.
+
+#### [NEW] [src/components/Builder/WidgetSelector.tsx](file:///C:/Users/Divya-Dave/.gemini/antigravity/scratch/elementor-json-builder/src/components/Builder/WidgetSelector.tsx)
+- UI to select which widget to add to a column.
+
+#### [MODIFY] [src/app/page.tsx](file:///C:/Users/Divya-Dave/.gemini/antigravity/scratch/elementor-json-builder/src/app/page.tsx)
+- Update Builder view to allow adding widgets to columns.
+- Render widgets inside columns in the builder view.
+
+## Verification Plan
+### Automated Tests
+- Unit tests for the JSON generator to ensure it produces valid JSON structure.
+
+### Manual Verification
+- Create a layout with sections, columns, and widgets.
+- Copy the JSON.
+- Verify the structure visually in the preview.
